@@ -46,8 +46,7 @@ export const messageHandler = {
 
     const message = messageService.create(session.userId, roomId, content.trim());
 
-    // Broadcast to all room members
-    const room = roomService.getById(roomId);
+    // Broadcast to all room members (room already fetched above)
     if (room) {
       broadcastToRoom(room.members, clients, {
         type: 'message.new',
